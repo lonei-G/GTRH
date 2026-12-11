@@ -67,3 +67,15 @@ gtrh.tooltip.casing.multi_use=Multi-Use Casing
 gtrh.nei.generated.crafting=Generated from GT Crafting Recipe
 gtrh.nei.generated.assembler=Generated from Assembler Recipe
 gtrh.nei.generated.assembler.hard=Generated from Assembler Recipe (Hard-overridden)
+
+gt.blockmachines.gtrh.structurerework.arc.name=Industrial Arc Furnace
+gt.blockmachines.gtrh.structurerework.freezer.name=Mega Vacuum Freezer
+gt.blockmachines.gtrh.structurerework.blast.name=Mega Blast Furnace
+gt.blockmachines.gtrh.structurerework.centrifuge.name=Industrial Centrifuge
+gt.blockmachines.gtrh.structurerework.mixer.name=Industrial Mixer
+gt.blockmachines.gtrh.structurerework.sifter.name=Industrial Sifter
+gt.blockmachines.gtrh.structurerework.washer.name=Industrial Wash Plant
+gt.blockmachines.gtrh.structurerework.cutter.name=Industrial Cutting Machine
+gt.blockmachines.gtrh.structurerework.reactor.name=Large Naquadah Reactor
+gt.blockmachines.gtrh.structurerework.flotation.name=Flotation Cell
+gt.blockmachines.gtrh.structurerework.hammer.name=Industrial Forge Hammer

@@ -13,6 +13,7 @@ import com.loneig.gtrh.module.disassembler.DisassemblerModule;
 import com.loneig.gtrh.module.processingarray.ProcessingArrayModule;
 import com.loneig.gtrh.module.processingcenter.ProcessingCenterModule;
 import com.loneig.gtrh.module.qft.QftWaterlineModule;
+import com.loneig.gtrh.module.structurerework.LegacyMultiblocks;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
@@ -33,6 +34,7 @@ public class CommonProxy {
         }
         DisassemblerModule.init();
         ProcessingArrayModule.init();
+        LegacyMultiblocks.init();
     }
 
     public void postInit(FMLPostInitializationEvent event) {

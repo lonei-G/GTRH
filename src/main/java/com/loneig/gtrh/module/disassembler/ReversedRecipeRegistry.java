@@ -36,6 +36,7 @@ public final class ReversedRecipeRegistry {
 
     private static final List<GTCraftingRecipe> REGISTRY = new ArrayList<>(2048);
 
+    public static final long SKIP_DISASSEMBLY = 1L << 32;
     private ReversedRecipeRegistry() {}
 
     public static void registerShaped(ItemStack output, Object[] recipe) {

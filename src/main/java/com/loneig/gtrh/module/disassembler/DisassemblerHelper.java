@@ -24,6 +24,8 @@ import gregtech.api.items.MetaGeneratedTool;
 import gregtech.api.objects.GTItemStack;
 import gregtech.api.objects.ItemData;
 import gregtech.api.recipe.RecipeMaps;
+import gregtech.api.recipe.RecipeMetadataKey;
+import gregtech.api.recipe.metadata.SimpleRecipeMetadataKey;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipe;
@@ -31,6 +33,9 @@ import gregtech.api.util.GTRecipeBuilder;
 import gregtech.api.util.GTUtility;
 
 public final class DisassemblerHelper {
+
+    public static final RecipeMetadataKey<Boolean> SKIP_DISASSEMBLY = SimpleRecipeMetadataKey
+        .create(Boolean.class, "gtrh.skip_disassembly");
 
     private static List<GTItemStack> inputBlacklist;
     private static List<Map.Entry<GTItemStack, ItemStack>> outputHardOverride;
@@ -43,7 +48,7 @@ public final class DisassemblerHelper {
         Map<GTItemStack, List<GTRecipe>> grouped = new LinkedHashMap<>();
 
         for (GTRecipe recipe : RecipeMaps.assemblerRecipes.getAllRecipes()) {
-            if (!shouldDisassemble(recipe.mOutputs)) continue;
+            if (recipe.getMetadataOrDefault(SKIP_DISASSEMBLY, false) || !shouldDisassemble(recipe.mOutputs)) continue;
             GTItemStack key = new GTItemStack(recipe.mOutputs[0]);
             List<GTRecipe> recipes = grouped.get(key);
             if (recipes == null) {

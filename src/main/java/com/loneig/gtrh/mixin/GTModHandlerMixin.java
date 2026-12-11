@@ -21,7 +21,7 @@ public class GTModHandlerMixin {
     @Inject(method = "addCraftingRecipe(Lnet/minecraft/item/ItemStack;J[Ljava/lang/Object;)Z", at = @At("RETURN"))
     private static void gtrh$captureShaped(ItemStack result, long bitMask, Object[] recipe,
         CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValueZ()) {
+        if (cir.getReturnValueZ() && (bitMask & ReversedRecipeRegistry.SKIP_DISASSEMBLY) == 0) {
             ReversedRecipeRegistry.registerShaped(result, recipe);
         }
     }
@@ -41,7 +41,7 @@ public class GTModHandlerMixin {
         at = @At("RETURN"))
     private static void gtrh$captureShapeless(ItemStack result, long bitMask, Predicate<InventoryCrafting> validator,
         Object[] recipe, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValueZ()) {
+        if (cir.getReturnValueZ() && (bitMask & ReversedRecipeRegistry.SKIP_DISASSEMBLY) == 0) {
             ReversedRecipeRegistry.registerShapeless(result, recipe);
         }
     }
