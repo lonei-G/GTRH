@@ -38,19 +38,19 @@ public final class LegacyMultiblocks {
     }
 
     private static void register() {
-        if (available(Config.structurereworkArcId)) {
+        if (Config.enableIndustrialArcFurnace && available(Config.structurereworkArcId)) {
             ItemStack arc = new MTELegacyIndustrialArcFurnace(Config.structurereworkArcId).getStackForm(1);
             GTRHTooltips.addMachineTooltip(arc);
             registerArcRecipes(arc);
             LegacyControllerRecipes.registerPair(ItemList.IndustrialArcFurnace, arc);
         }
-        if (available(Config.structurereworkFreezerId)) {
+        if (Config.enableMegaVacuumFreezer && available(Config.structurereworkFreezerId)) {
             registerMegaRecipe(
                 ItemList.Machine_Multi_VacuumFreezer,
                 ItemList.EndothermicFridge,
                 new MTELegacyMegaVacuumFreezer(Config.structurereworkFreezerId).getStackForm(1));
         }
-        if (available(Config.structurereworkBlastId)) {
+        if (Config.enableMegaBlastFurnace && available(Config.structurereworkBlastId)) {
             registerMegaRecipe(
                 ItemList.Machine_Multi_BlastFurnace,
                 ItemList.ExothermicHearth,
@@ -58,23 +58,50 @@ public final class LegacyMultiblocks {
         }
 
         register(
+            Config.enableIndustrialCentrifuge,
             Config.structurereworkCentrifugeId,
             MTELegacyIndustrialCentrifuge::new,
             LegacyControllerRecipes::centrifuge);
-        register(Config.structurereworkMixerId, MTELegacyIndustrialMixer::new, LegacyControllerRecipes::mixer);
-        register(Config.structurereworkSifterId, MTELegacyIndustrialSifter::new, LegacyControllerRecipes::sifter);
-        register(Config.structurereworkWasherId, MTELegacyIndustrialWashPlant::new, LegacyControllerRecipes::washer);
         register(
+            Config.enableIndustrialMixer,
+            Config.structurereworkMixerId,
+            MTELegacyIndustrialMixer::new,
+            LegacyControllerRecipes::mixer);
+        register(
+            Config.enableIndustrialSifter,
+            Config.structurereworkSifterId,
+            MTELegacyIndustrialSifter::new,
+            LegacyControllerRecipes::sifter);
+        register(
+            Config.enableIndustrialWashPlant,
+            Config.structurereworkWasherId,
+            MTELegacyIndustrialWashPlant::new,
+            LegacyControllerRecipes::washer);
+        register(
+            Config.enableIndustrialCuttingMachine,
             Config.structurereworkCutterId,
             MTELegacyIndustrialCuttingMachine::new,
             LegacyControllerRecipes::cutter);
-        register(Config.structurereworkReactorId, MTELegacyLargeNaquadahReactor::new, LegacyControllerRecipes::reactor);
-        register(Config.structurereworkFlotationId, MTELegacyFlotationCell::new, LegacyControllerRecipes::flotation);
-        register(Config.structurereworkHammerId, MTELegacyIndustrialForgeHammer::new, LegacyControllerRecipes::hammer);
+        register(
+            Config.enableLargeNaquadahReactor,
+            Config.structurereworkReactorId,
+            MTELegacyLargeNaquadahReactor::new,
+            LegacyControllerRecipes::reactor);
+        register(
+            Config.enableFlotationCell,
+            Config.structurereworkFlotationId,
+            MTELegacyFlotationCell::new,
+            LegacyControllerRecipes::flotation);
+        register(
+            Config.enableIndustrialForgeHammer,
+            Config.structurereworkHammerId,
+            MTELegacyIndustrialForgeHammer::new,
+            LegacyControllerRecipes::hammer);
     }
 
-    private static void register(int id, IntFunction<IMetaTileEntity> factory, Consumer<ItemStack> recipe) {
-        if (!available(id)) return;
+    private static void register(boolean enabled, int id, IntFunction<IMetaTileEntity> factory,
+        Consumer<ItemStack> recipe) {
+        if (!enabled || !available(id)) return;
         ItemStack controller = factory.apply(id)
             .getStackForm(1);
         GTRHTooltips.addMachineTooltip(controller);

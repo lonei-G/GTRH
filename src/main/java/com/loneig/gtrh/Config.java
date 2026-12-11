@@ -21,17 +21,28 @@ public class Config {
     public static int processingArrayMteId = 1199;
     public static int processingCenterMteId = 860;
 
+    public static boolean enableIndustrialArcFurnace = true;
     public static int structurereworkArcId = 12850;
+    public static boolean enableMegaVacuumFreezer = true;
     public static int structurereworkFreezerId = 12851;
+    public static boolean enableMegaBlastFurnace = true;
     public static int structurereworkBlastId = 12852;
 
+    public static boolean enableIndustrialCentrifuge = true;
     public static int structurereworkCentrifugeId = 12853;
+    public static boolean enableIndustrialMixer = true;
     public static int structurereworkMixerId = 12854;
+    public static boolean enableIndustrialSifter = true;
     public static int structurereworkSifterId = 12855;
+    public static boolean enableIndustrialWashPlant = true;
     public static int structurereworkWasherId = 12856;
+    public static boolean enableIndustrialCuttingMachine = true;
     public static int structurereworkCutterId = 12857;
+    public static boolean enableLargeNaquadahReactor = true;
     public static int structurereworkReactorId = 12858;
+    public static boolean enableFlotationCell = true;
     public static int structurereworkFlotationId = 12859;
+    public static boolean enableIndustrialForgeHammer = true;
     public static int structurereworkHammerId = 12860;
 
     public static boolean moduleEnabled(String id) {
@@ -56,6 +67,11 @@ public class Config {
         processingCenterMteId = configuration
             .getInt("processingCenterMteId", "processing_center", 860, 1, 31995, "Processing Center MTE id.");
 
+        enableIndustrialArcFurnace = configuration.getBoolean(
+            "enableIndustrialArcFurnace",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Industrial Arc Furnace controller and recipes.");
         structurereworkArcId = configuration.getInt(
             "structurereworkArcId",
             "structurerework_multiblocks",
@@ -63,6 +79,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Industrial Arc Furnace MTE id.");
+        enableMegaVacuumFreezer = configuration.getBoolean(
+            "enableMegaVacuumFreezer",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Mega Vacuum Freezer controller and recipes.");
         structurereworkFreezerId = configuration.getInt(
             "structurereworkFreezerId",
             "structurerework_multiblocks",
@@ -70,6 +91,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Mega Vacuum Freezer MTE id.");
+        enableMegaBlastFurnace = configuration.getBoolean(
+            "enableMegaBlastFurnace",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Mega Blast Furnace controller and recipes.");
         structurereworkBlastId = configuration.getInt(
             "structurereworkBlastId",
             "structurerework_multiblocks",
@@ -78,6 +104,11 @@ public class Config {
             31995,
             "Structure Rework Mega Blast Furnace MTE id.");
 
+        enableIndustrialCentrifuge = configuration.getBoolean(
+            "enableIndustrialCentrifuge",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Industrial Centrifuge controller and recipes.");
         structurereworkCentrifugeId = configuration.getInt(
             "structurereworkCentrifugeId",
             "structurerework_multiblocks",
@@ -85,6 +116,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Industrial Centrifuge MTE id.");
+        enableIndustrialMixer = configuration.getBoolean(
+            "enableIndustrialMixer",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Industrial Mixer controller and recipes.");
         structurereworkMixerId = configuration.getInt(
             "structurereworkMixerId",
             "structurerework_multiblocks",
@@ -92,6 +128,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Industrial Mixer MTE id.");
+        enableIndustrialSifter = configuration.getBoolean(
+            "enableIndustrialSifter",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Industrial Sifter controller and recipes.");
         structurereworkSifterId = configuration.getInt(
             "structurereworkSifterId",
             "structurerework_multiblocks",
@@ -99,6 +140,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Industrial Sifter MTE id.");
+        enableIndustrialWashPlant = configuration.getBoolean(
+            "enableIndustrialWashPlant",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Industrial Wash Plant controller and recipes.");
         structurereworkWasherId = configuration.getInt(
             "structurereworkWasherId",
             "structurerework_multiblocks",
@@ -106,6 +152,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Industrial Wash Plant MTE id.");
+        enableIndustrialCuttingMachine = configuration.getBoolean(
+            "enableIndustrialCuttingMachine",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Industrial Cutting Machine controller and recipes.");
         structurereworkCutterId = configuration.getInt(
             "structurereworkCutterId",
             "structurerework_multiblocks",
@@ -113,6 +164,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Industrial Cutting Machine MTE id.");
+        enableLargeNaquadahReactor = configuration.getBoolean(
+            "enableLargeNaquadahReactor",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Large Naquadah Reactor controller and recipes.");
         structurereworkReactorId = configuration.getInt(
             "structurereworkReactorId",
             "structurerework_multiblocks",
@@ -120,6 +176,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Large Naquadah Reactor MTE id.");
+        enableFlotationCell = configuration.getBoolean(
+            "enableFlotationCell",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Flotation Cell controller and recipes.");
         structurereworkFlotationId = configuration.getInt(
             "structurereworkFlotationId",
             "structurerework_multiblocks",
@@ -127,6 +188,11 @@ public class Config {
             1,
             31995,
             "Structure Rework Flotation Cell MTE id.");
+        enableIndustrialForgeHammer = configuration.getBoolean(
+            "enableIndustrialForgeHammer",
+            "structurerework_multiblocks",
+            true,
+            "Register the legacy Industrial Forge Hammer controller and recipes.");
         structurereworkHammerId = configuration.getInt(
             "structurereworkHammerId",
             "structurerework_multiblocks",
