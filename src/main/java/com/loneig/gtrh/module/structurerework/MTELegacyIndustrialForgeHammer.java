@@ -1,35 +1,78 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Adapted for GTRH from GTNewHorizons/GT5-Unofficial 5.09.54.277 (2026-12-12).
 package com.loneig.gtrh.module.structurerework;
 
+import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.formatNumber;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlocksTiered;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
+import static gregtech.api.enums.HatchElement.Energy;
+import static gregtech.api.enums.HatchElement.InputBus;
+import static gregtech.api.enums.HatchElement.InputHatch;
+import static gregtech.api.enums.HatchElement.Maintenance;
+import static gregtech.api.enums.HatchElement.Muffler;
+import static gregtech.api.enums.HatchElement.OutputBus;
+import static gregtech.api.enums.HatchElement.OutputHatch;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.Railcraft;
 import static gregtech.api.enums.Mods.ThaumicBases;
+import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 
-import java.util.function.Supplier;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
+import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
+import net.minecraft.world.World;
 
+import org.apache.commons.lang3.tuple.Pair;
+
+import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
+import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
+import com.gtnewhorizon.structurelib.structure.ITierConverter;
+import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
-import gregtech.api.enums.MetaTileEntityIDs;
+import cpw.mods.fml.common.registry.GameRegistry;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import gregtech.api.enums.SoundResource;
+import gregtech.api.enums.TAE;
+import gregtech.api.interfaces.IIconContainer;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
+import gregtech.api.logic.ProcessingLogic;
+import gregtech.api.recipe.RecipeMap;
+import gregtech.api.recipe.RecipeMaps;
+import gregtech.api.structure.error.StructureError;
+import gregtech.api.util.GTUtility;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.tooltip.TooltipHelper;
-import gtPlusPlus.xmod.gregtech.common.tileentities.machines.multi.processing.MTEIndustrialForgeHammerLegacy;
+import gregtech.common.pollution.PollutionConfig;
+import gtPlusPlus.core.block.ModBlocks;
+import gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.base.GTPPMultiBlockBase;
+import gtPlusPlus.xmod.gregtech.common.blocks.textures.TexturesGtBlock;
+import mcp.mobius.waila.api.IWailaConfigHandler;
+import mcp.mobius.waila.api.IWailaDataAccessor;
 
 @IMetaTileEntity.SkipGenerateDescription
 @IMetaTileEntity.SkipGenerateName
-public final class MTELegacyIndustrialForgeHammer extends MTEIndustrialForgeHammerLegacy {
+public final class MTELegacyIndustrialForgeHammer extends GTPPMultiBlockBase<MTELegacyIndustrialForgeHammer>
+    implements ISurvivalConstructable {
 
-    private static final Supplier<IStructureDefinition<MTEIndustrialForgeHammerLegacy>> STRUCTURE = LegacyStructure.of(
-        MetaTileEntityIDs.Controller_IndustrialForgeHammer,
-        MTEIndustrialForgeHammerLegacy.class,
-        MTEIndustrialForgeHammerLegacy::getStructureDefinition);
-
-    @Override
-    public IStructureDefinition<MTEIndustrialForgeHammerLegacy> getStructureDefinition() {
-        return STRUCTURE.get();
-    }
+    private int mCasing;
+    private int mAnvilTier = 0;
+    private static IStructureDefinition<MTELegacyIndustrialForgeHammer> STRUCTURE_DEFINITION = null;
 
     public MTELegacyIndustrialForgeHammer(int id) {
         super(id, "gtrh.structurerework.hammer", "Industrial Forge Hammer");
@@ -42,6 +85,11 @@ public final class MTELegacyIndustrialForgeHammer extends MTEIndustrialForgeHamm
     @Override
     public IMetaTileEntity newMetaEntity(IGregTechTileEntity tile) {
         return new MTELegacyIndustrialForgeHammer(mName);
+    }
+
+    @Override
+    public String getMachineType() {
+        return "Forge Hammer";
     }
 
     @Override
@@ -80,5 +128,159 @@ public final class MTELegacyIndustrialForgeHammer extends MTEIndustrialForgeHamm
                 2)
             .toolTipFinisher();
         return tt;
+    }
+
+    @Override
+    public IStructureDefinition<MTELegacyIndustrialForgeHammer> getStructureDefinition() {
+        if (STRUCTURE_DEFINITION == null) {
+            Map<Block, Integer> anvilTiers = new HashMap<>();
+
+            anvilTiers.put(Blocks.anvil, 1);
+
+            if (Railcraft.isModLoaded()) {
+                anvilTiers.put(GameRegistry.findBlock(Railcraft.ID, "anvil"), 2);
+            }
+
+            if (EnderIO.isModLoaded()) {
+                anvilTiers.put(GameRegistry.findBlock(EnderIO.ID, "blockDarkSteelAnvil"), 3);
+            }
+
+            if (ThaumicBases.isModLoaded()) {
+                anvilTiers.put(GameRegistry.findBlock(ThaumicBases.ID, "thaumicAnvil"), 3);
+                anvilTiers.put(GameRegistry.findBlock(ThaumicBases.ID, "voidAnvil"), 4);
+            }
+
+            STRUCTURE_DEFINITION = StructureDefinition.<MTELegacyIndustrialForgeHammer>builder()
+                .addShape(
+                    mName,
+                    transpose(
+                        new String[][] { { "CCC", "CCC", "CCC" }, { "C~C", "CAC", "CCC" }, { "CCC", "CCC", "CCC" }, }))
+                .addElement(
+                    'C',
+                    buildHatchAdder(MTELegacyIndustrialForgeHammer.class)
+                        .atLeast(InputBus, OutputBus, Maintenance, Energy, Muffler, InputHatch, OutputHatch)
+                        .casingIndex(TAE.getIndexFromPage(1, 11))
+                        .hint(1)
+                        .buildAndChain(onElementPass(x -> ++x.mCasing, ofBlock(ModBlocks.blockCasings5Misc, 6))))
+                .addElement(
+                    'A',
+                    ofBlocksTiered(
+                        anvilTierConverter(anvilTiers),
+                        getAllAnvilTiers(anvilTiers),
+                        0,
+                        MTELegacyIndustrialForgeHammer::setAnvilTier,
+                        MTELegacyIndustrialForgeHammer::getAnvilTier))
+                .build();
+        }
+        return STRUCTURE_DEFINITION;
+    }
+
+    private static List<Pair<Block, Integer>> getAllAnvilTiers(Map<Block, Integer> anvilTiers) {
+        return anvilTiers.entrySet()
+            .stream()
+            .sorted(Comparator.comparingInt(Map.Entry<Block, Integer>::getValue))
+            .map(e -> Pair.of(e.getKey(), e.getValue()))
+            .collect(Collectors.toList());
+    }
+
+    private static ITierConverter<Integer> anvilTierConverter(Map<Block, Integer> anvilTiers) {
+        return (block, meta) -> block == null ? null : anvilTiers.getOrDefault(block, null);
+    }
+
+    @Override
+    public void construct(ItemStack stackSize, boolean hintsOnly) {
+        buildPiece(mName, stackSize, hintsOnly, 1, 1, 0);
+    }
+
+    @Override
+    public int survivalConstruct(ItemStack stackSize, int elementBudget, ISurvivalBuildEnvironment env) {
+        if (mMachine) return -1;
+        return survivalBuildPiece(mName, stackSize, 1, 1, 0, elementBudget, env, false, true);
+    }
+
+    @Override
+    public void checkMachine(IGregTechTileEntity aBaseMetaTileEntity, ItemStack aStack, List<StructureError> errors) {
+        mCasing = 0;
+        if (!checkPiece(mName, 1, 1, 0, errors)) return;
+        checkCasingMin(errors, mCasing, 6);
+        checkHatch(errors);
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    protected SoundResource getActivitySoundLoop() {
+        return SoundResource.GTCEU_LOOP_FORGE_HAMMER;
+    }
+
+    @Override
+    protected IIconContainer getActiveOverlay() {
+        return TexturesGtBlock.oMCAIndustrialForgeHammerActive;
+    }
+
+    @Override
+    protected IIconContainer getActiveGlowOverlay() {
+        return TexturesGtBlock.oMCAIndustrialForgeHammerActiveGlow;
+    }
+
+    @Override
+    protected IIconContainer getInactiveOverlay() {
+        return TexturesGtBlock.oMCAIndustrialForgeHammer;
+    }
+
+    @Override
+    protected IIconContainer getInactiveGlowOverlay() {
+        return TexturesGtBlock.oMCAIndustrialForgeHammerGlow;
+    }
+
+    @Override
+    protected int getCasingTextureId() {
+        return TAE.getIndexFromPage(1, 11);
+    }
+
+    @Override
+    public RecipeMap<?> getRecipeMap() {
+        return RecipeMaps.hammerRecipes;
+    }
+
+    @Override
+    protected ProcessingLogic createProcessingLogic() {
+        return new ProcessingLogic().noRecipeCaching()
+            .setSpeedBonus(1.0D / 2.0D)
+            .setMaxParallelSupplier(this::getTrueParallel);
+    }
+
+    @Override
+    public int getMaxParallelRecipes() {
+        return (8 * getAnvilTier() * GTUtility.getTier(this.getMaxInputVoltage()));
+    }
+
+    @Override
+    public int getPollutionPerSecond(final ItemStack aStack) {
+        return PollutionConfig.pollutionPerSecondMultiIndustrialForgeHammer;
+    }
+
+    private void setAnvilTier(int tier) {
+        mAnvilTier = tier;
+    }
+
+    private int getAnvilTier() {
+        return mAnvilTier;
+    }
+
+    @Override
+    public void getExtraWailaNBT(EntityPlayerMP player, TileEntity tile, NBTTagCompound tag, World world, int x, int y,
+        int z) {
+        tag.setInteger("tier", mAnvilTier);
+    }
+
+    @Override
+    public void getExtraWailaBody(ItemStack itemStack, List<String> list, NBTTagCompound tag,
+        IWailaDataAccessor accessor, IWailaConfigHandler config) {
+
+        list.add(
+            StatCollector.translateToLocal("GT5U.machines.tier") + ": "
+                + EnumChatFormatting.YELLOW
+                + formatNumber(tag.getInteger("tier"))
+                + EnumChatFormatting.RESET);
     }
 }

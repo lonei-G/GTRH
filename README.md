@@ -1,30 +1,38 @@
 <h1 align="center">GregTech:Relics of the Horizon</h1>
 <p align="center"><strong><em>GTNH Add-on</em></strong></p>
-<p align="center">English | <a href="README_zh_CN.md">简体中文</a></p>
 
 GTRH is an unofficial add-on for GTNH that brings back features lost from older versions.
 
 > [!NOTE]
-> This mod is unofficial. Please do not discuss it on the official GTNH forums.
+> This is an unofficial add-on. Please avoid discussing it on the official GTNH forums.
 
 ## Features
 
-- **Disassembler** — single-block machines that break items back down into their components, with reverse recipes generated from all GregTech assembler and crafting-table recipes.
-- **Processing Array** — an EV multiblock that holds up to 64 single-block GregTech machines in its controller and runs them in parallel.
-- **Processing Center (Nine in One)** — a true masterpiece of GT++, standing at the pinnacle of parallelism.
-- **Lightning Rods Without Automation** — a lightning rod's fence is no longer destroyed when struck by lightning.
-- **Infinite ME Output Storage** — ME output buses and hatches feature unlimited buffer capacity by default.
-- **Steam Output Bus Auto-Output** — restores the steam output bus's ability to auto-export items into adjacent inventories.
-- **Indium Comb Processing** — adds Large Chemical Reactor recipes for indium combs.
-- **QFT Waterline** — adds QFT waterline recipes.
-- **Make BEC Great Again** — restores BEC values so they hold up outside the vanilla pack.
-- **Unstable Ingot Shift-Crafting** — shift-crafting unstable ingots with a regular Division Sigil no longer triggers an explosion.
-- **Staballoy Construct Drops** — reverts the nerf to Staballoy Construct drops in the EEC.
+> [!NOTE]
+> You can enable or disable each feature individually in the configuration file.
+
+### Gameplay Tweaks
+
+- **Maintenance-Free Lightning Rods** — Lightning strikes no longer destroy the fences on lightning rods, so you can skip automating their replacement.
+- **Unlimited ME Output Storage** — ME Output Buses and Hatches have unlimited buffer capacity by default.
+- **Steam Output Bus** — Restores automatic item export to adjacent inventories.
+- **Indium Comb Processing** — Adds chemical reactor recipes for Indium Combs.
+- **QFT Water Purification** — Adds water purification recipes to the Quantum Force Transformer.
+- **Make BEC Great Again** — Restores BEC stats to keep it useful in modified GTNH packs.
+- **Unstable Ingot Shift-Crafting** — Shift-clicking to craft Unstable Ingots with a regular Division Sigil at a crafting table no longer triggers an explosion.
+- **Staballoy Construct Drops** — Restores the original drops from Staballoy Constructs in the EEC.
+
+### Machines & Multiblocks
+
+- **Disassembler** — A single-block machine that breaks items down into their components. GTRH automatically generates reverse recipes from all GregTech Assembler and crafting table recipes.
+- **Processing Array** — An EV multiblock that runs up to 64 single-block GregTech machines in parallel. Place them directly in the controller.
+- **Processing Center (Nine in One)** — A GT++ masterpiece and the pinnacle of parallel processing.
+- **Restored Multiblocks** — GTNH 2.9.0 redesigned many multiblocks, making some large machines harder to stack and shifting others to different voltage tiers. GTRH brings back their classic designs as separate machines. You can convert between the old and new controllers in either direction, so you can choose whichever design best fits your base layout, stage of progression, and playstyle.
 
 ## Downloads & Requirements
 
-| GTNH       | GTRH   | Download                                                                                                           | Maintenance |
-|------------|--------|--------------------------------------------------------------------------------------------------------------------|:-----------:|
+| GTNH | GTRH | Download | Maintained |
+|---|---|---|:---:|
 | 2.9.2      | 0.2.6+ | [![Latest](https://img.shields.io/github/v/release/lonei-G/GTRH)](https://github.com/lonei-G/GTRH/releases/latest) |      ✔️      |
 | 2.9.1      | 0.2.5  | [![0.2.5](https://img.shields.io/badge/release-v0.2.5-orange)](https://github.com/lonei-G/GTRH/releases/tag/0.2.5) |      ❌      |
 | 2.9.0      | 0.2.4  | [![0.2.4](https://img.shields.io/badge/release-v0.2.4-orange)](https://github.com/lonei-G/GTRH/releases/tag/0.2.4) |      ❌      |
@@ -36,4 +44,8 @@ The idea comes from [GTNH No Nerf](https://github.com/ElytraServers/gtnh-no-nerf
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Original GTRH code is licensed under the [MIT License](LICENSE). Third-party code is covered by its respective licenses. See the copyright notices in the source files and the [bundled license texts](src/main/resources/META-INF/licenses/).
+
+---
+
+[简体中文](README_zh_CN.md)
